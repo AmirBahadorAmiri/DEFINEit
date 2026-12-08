@@ -223,6 +223,7 @@ public class TranslateFragment extends Fragment {
                                     translatedText.append(dynamic_object.getString(0));
                                 }
                             }
+                            if (!isAdded()) return; // the async result may arrive after the user navigated away
                             if (fragment_translate_edittext.getText().toString().isEmpty()) {
                                 requireActivity().runOnUiThread(() -> fragment_translate_textview.setText(""));
                             } else {
@@ -239,7 +240,9 @@ public class TranslateFragment extends Fragment {
 //                fragment_translate_scrollview.setVisibility(View.INVISIBLE);
 //                fragment_translate_copy_btn.setVisibility(View.INVISIBLE);
 //                share_text.setVisibility(View.INVISIBLE);
-                    requireActivity().runOnUiThread(() -> Toast.makeText(requireContext(), "متاسفانه مشکلی در برقراری ارتباط پیش آمد", Toast.LENGTH_SHORT).show());
+                    Activity activity = getActivity();
+                    if (activity == null) return; // the async result may arrive after the user navigated away
+                    activity.runOnUiThread(() -> Toast.makeText(activity, "متاسفانه مشکلی در برقراری ارتباط پیش آمد", Toast.LENGTH_SHORT).show());
                 }
             });
 

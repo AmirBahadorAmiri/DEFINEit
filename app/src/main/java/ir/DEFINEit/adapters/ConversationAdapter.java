@@ -1,6 +1,7 @@
 package ir.DEFINEit.adapters;
 
 import android.media.AudioManager;
+import android.util.TypedValue;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -100,6 +101,7 @@ public class ConversationAdapter extends RecyclerView.Adapter<ConversationAdapte
             ConversationModel model = conversationModelList.get(position);
             boolean thinking = model.isThinking();
             conversation_item_text.setText(thinking ? "Thinking..." : model.getText());
+            setTopMargin(thinking ? 24 : 8);
             conversation_item_copy.setVisibility(thinking ? View.GONE : View.VISIBLE);
             conversation_item_speaker.setVisibility(thinking ? View.GONE : View.VISIBLE);
             itemView.setOnClickListener(model.isFailed() ? v -> showRetryPopup(v, position) : null);
@@ -129,6 +131,13 @@ public class ConversationAdapter extends RecyclerView.Adapter<ConversationAdapte
                     });
                 }
             });
+        }
+
+        void setTopMargin(int dp) {
+            ViewGroup.MarginLayoutParams params = (ViewGroup.MarginLayoutParams) conversation_item_text.getLayoutParams();
+            params.topMargin = Math.round(TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, dp,
+                    itemView.getResources().getDisplayMetrics()));
+            conversation_item_text.setLayoutParams(params);
         }
 
         void showRetryPopup(View anchor, int position) {

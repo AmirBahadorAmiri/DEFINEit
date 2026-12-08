@@ -163,6 +163,7 @@ public class ConversationFragment extends Fragment {
         ConversationModel model = conversationModelList.get(position);
         model.setText(answer);
         model.setThinking(false);
+        if (!isAdded()) return; // the async result may arrive after the user navigated away
         requireActivity().runOnUiThread(() -> {
             if (typewriter)
                 conversationAdapter.notifyItemChanged(position, "typewriter");
